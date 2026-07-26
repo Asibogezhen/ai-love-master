@@ -1,0 +1,15 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: lovemaster-pgvector
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: lovemaster
+      POSTGRES_USER: lovemaster
+      POSTGRES_PASSWORD: lovemaster123
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+
+volumes:
+  pgvector_data:

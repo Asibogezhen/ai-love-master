@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+*.log
+application-local.yml
+.env
+src/main/resources/static/
+lovemaster-frontend/dist/
+lovemaster-frontend/node_modules/
+lovemaster-data/

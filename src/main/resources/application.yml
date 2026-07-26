@@ -1,0 +1,96 @@
+server:
+  port: 8090
+  tomcat:
+    uri-encoding: UTF-8
+    relaxed-query-chars: '|,{,},[,]'
+
+spring:
+  main:
+    allow-circular-references: true
+  application:
+    name: ai-love-master
+  datasource:
+    url: jdbc:postgresql://localhost:5433/lovemaster
+    username: lovemaster
+    password: lovemaster123
+    driver-class-name: org.postgresql.Driver
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaEmbeddingAutoConfiguration
+  ai:
+    # 阿里云百炼 DashScope
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: qwen-max
+          temperature: 0.7
+          max-tokens: 2048
+      embedding:
+        options:
+          model: text-embedding-v3
+    # Ollama 本地
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:1.5b
+          temperature: 0.7
+    # PGVector 向量存储
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        initialize-schema: true
+        max-document-batch-size: 5
+    # MCP (Model Context Protocol) Server
+    mcp:
+      server:
+        name: "AI恋爱大师-MCP-Server"
+        version: "1.0.0"
+        type: SYNC
+        instructions: >
+          提供恋爱大师全套工具：互联网搜索、天气查询、网页抓取、
+          约会方案生成、PDF导出、日期计算。
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+        annotation-scanner:
+          enabled: false
+        sse-endpoint: /mcp/sse
+        sse-message-endpoint: /mcp/message
+
+lovemaster:
+  default-provider: dashscope
+  models:
+    chat: qwen-max
+    vision: qwen-vl-plus
+    local: qwen2.5:1.5b
+  tavily:
+    api-key: ${TAVILY_API_KEY:}
+  hefeng:
+    api-key: ${HEFENG_API_KEY:}
+
+# Knife4j API 文档配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: default
+      paths-to-match: /api/**
+      packages-to-scan: com.lovemaster.controller
+
+logging:
+  level:
+    com.alibaba.cloud.ai.dashscope: DEBUG
+    org.springframework.web.client.RestClient: TRACE
+    org.springframework.http: TRACE
+    com.lovemaster.advisor: DEBUG
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

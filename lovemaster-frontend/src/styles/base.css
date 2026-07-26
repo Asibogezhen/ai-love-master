@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fef2f4;
+  --color-brand-100: #fde2e7;
+  --color-brand-200: #fcc5d2;
+  --color-brand-300: #f998ad;
+  --color-brand-400: #f46c88;
+  --color-brand-500: #e84565;
+  --color-brand-600: #d4264b;
+  --color-brand-700: #b21a3d;
+
+  --color-warm-50: #faf9f8;
+  --color-warm-100: #f3f1ef;
+  --color-warm-200: #e8e4e0;
+  --color-warm-300: #d2ccc6;
+  --color-warm-400: #b0a59c;
+  --color-warm-500: #8c7e73;
+  --color-warm-600: #6b5f55;
+  --color-warm-700: #4d433b;
+  --color-warm-800: #332d27;
+  --color-warm-900: #1f1a17;
+
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-warm-50);
+  color: var(--color-warm-800);
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-warm-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-warm-400); }
+
+/* 消息气泡动效 */
+.bubble-enter-active { transition: all 0.3s ease-out; }
+.bubble-enter-from { opacity: 0; transform: translateY(8px); }
+
+/* Markdown 渲染 */
+.markdown-body h1, .markdown-body h2, .markdown-body h3 { font-weight: 600; margin-top: 1em; }
+.markdown-body p { margin: 0.5em 0; line-height: 1.7; }
+.markdown-body ul, .markdown-body ol { padding-left: 1.5em; }
+.markdown-body li { margin: 0.25em 0; }
+.markdown-body code { background: #f0ede8; padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+.markdown-body pre { background: #2d2a27; color: #f3f1ef; padding: 12px; border-radius: 8px; overflow-x: auto; }
+.markdown-body pre code { background: none; padding: 0; color: inherit; }
+.markdown-body blockquote { border-left: 3px solid var(--color-brand-300); padding-left: 12px; color: var(--color-warm-500); }
